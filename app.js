@@ -37,8 +37,9 @@
             version: 'v2',
             domain: 'Embedded & Medical',
             cat: 'embedded ai-medical',
-            repoStatus: 'scaffold',
-            repoLabel: 'v2 reconstructed repo ready (original lost)',
+            repoStatus: 'live',
+            repoUrl: 'https://github.com/HuvDy/Handheld-Force-Measuring-Device',
+            repoLabel: 'github.com/HuvDy/Handheld-Force-Measuring-Device',
             summary: 'Real-time force-monitoring instrument using an STM32 Blue Pill and Force Sensing Resistors (FSRs) for physiotherapy assessment. Rebuilt clean v2 firmware and docs.',
             highlights: [
                 'Interfaced Force Sensing Resistors (FSRs) for responsive force capture during rehabilitation sessions.',
@@ -52,8 +53,9 @@
             version: 'v3',
             domain: 'Assistive Technology',
             cat: 'ai-medical',
-            repoStatus: 'scaffold',
-            repoLabel: 'v3 reconstructed repo ready (original lost)',
+            repoStatus: 'live',
+            repoUrl: 'https://github.com/HuvDy/HOLD-ON-Assistive-Pen',
+            repoLabel: 'github.com/HuvDy/HOLD-ON-Assistive-Pen',
             summary: 'Ergonomic writing instrument prototype tailored for individuals with cerebral palsy to improve grip stability and fine motor control. Rebuilt v3 parametric OpenSCAD model.',
             highlights: [
                 'Parametric ergonomic shell and finger-rest geometry recreated in OpenSCAD for 3D printing.',
@@ -67,8 +69,9 @@
             version: 'v3.1',
             domain: 'Control Systems',
             cat: 'embedded control',
-            repoStatus: 'scaffold',
-            repoLabel: 'v3.1 reconstructed repo ready (original lost)',
+            repoStatus: 'live',
+            repoUrl: 'https://github.com/HuvDy/Advanced-Motor-Control-Solution',
+            repoLabel: 'github.com/HuvDy/Advanced-Motor-Control-Solution',
             summary: 'Motor speed regulation linking MATLAB control logic with Arduino PWM modulation for smooth electromechanical adjustments. Rebuilt v3.1 Arduino sketch + MATLAB controller.',
             highlights: [
                 'Reconstructed v3.1 Arduino PWM driver sketch and MATLAB serial control script.',
@@ -1093,7 +1096,7 @@
                 `;
             case 'u5':
                 return `
-                    <p>Reconstructed codebases and documentation are ready locally for the Handheld Force Device (<strong>v2</strong>), HOLD-ON Pen (<strong>v3</strong>), and Motor Control (<strong>v3.1</strong>) projects since the original source files were lost. <strong>Low-Cost Kirby-Bauer Machine</strong> and <strong>GHBOT</strong> are private &mdash; details available upon request.</p>
+                    <p>Reconstructed open-source repositories are published on GitHub for the Handheld Force Device (<strong>v2</strong>), HOLD-ON Pen (<strong>v3</strong>), and Motor Control (<strong>v3.1</strong>) projects since the original source files were lost. <strong>Low-Cost Kirby-Bauer Machine</strong> and <strong>GHBOT</strong> are private &mdash; details available upon request.</p>
                     <div class="ins-filter-row" role="group" aria-label="Filter projects">
                         <button type="button" class="ins-filter-btn ${currentProjectFilter === 'all' ? 'is-active' : ''}" data-pfilter="all">All (6)</button>
                         <button type="button" class="ins-filter-btn ${currentProjectFilter === 'embedded' ? 'is-active' : ''}" data-pfilter="embedded">Embedded</button>
