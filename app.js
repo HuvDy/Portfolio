@@ -33,35 +33,35 @@
         },
         {
             id: 'force-device',
-            title: 'Handheld Force Measuring Device (v2)',
-            version: 'v2',
+            title: 'Handheld Force Measuring Device (v1.2)',
+            version: 'v1.2',
             domain: 'Embedded & Medical',
             cat: 'embedded ai-medical',
             repoStatus: 'live',
             repoUrl: 'https://github.com/HuvDy/Handheld-Force-Measuring-Device',
             repoLabel: 'github.com/HuvDy/Handheld-Force-Measuring-Device',
-            summary: 'Real-time force-monitoring instrument using an STM32 Blue Pill and Force Sensing Resistors (FSRs) for physiotherapy assessment. Rebuilt clean v2 firmware and docs.',
+            summary: 'Low-cost STM32 Blue Pill + FSR physiotherapy dynamometer with 100 Hz sampling, 4 training modes (LIVE, PEAK, HOLD, REPS), OLED readout, buzzer cues, flash calibration, and USB telemetry.',
             highlights: [
-                'Interfaced Force Sensing Resistors (FSRs) for responsive force capture during rehabilitation sessions.',
-                'Reconstructed v2 STM32 firmware with I2C LCD display support and pinout docs (original source files lost).'
+                'PlatformIO STM32F103C8T6 firmware with hardware-independent ForceCore library and Unity unit tests.',
+                'Multi-point calibration stored in flash with CRC-16, unit switching (N / kg / lbf), and Python live plotting + session reports.'
             ],
-            tags: ['v2', 'STM32', 'I2C', 'FSR Sensors']
+            tags: ['v1.2', 'STM32', 'PlatformIO', 'Python']
         },
         {
             id: 'hold-on',
-            title: 'HOLD-ON Assistive Pen (v3)',
-            version: 'v3',
+            title: 'HOLD-ON Assistive Pen (v1.0)',
+            version: 'v1.0',
             domain: 'Assistive Technology',
             cat: 'ai-medical',
             repoStatus: 'live',
             repoUrl: 'https://github.com/HuvDy/HOLD-ON-Assistive-Pen',
             repoLabel: 'github.com/HuvDy/HOLD-ON-Assistive-Pen',
-            summary: 'Ergonomic writing instrument prototype tailored for individuals with cerebral palsy to improve grip stability and fine motor control. Rebuilt v3 parametric OpenSCAD model.',
+            summary: 'Open-source, 3D-printable parametric ergonomic pen for cerebral palsy with tri-lobed 24/30/36 mm grips, handed finger dimples, tremor-damping weight cavities, and palm knob strap tunnel.',
             highlights: [
-                'Parametric ergonomic shell and finger-rest geometry recreated in OpenSCAD for 3D printing.',
-                'Reconstructed v3 design files and assembly guide (original source files lost).'
+                'OpenSCAD parametric model with batch STL export for all 24 printable variants and automated CI rendering.',
+                'Supports Parker G2-style or generic 3 mm refills, tool-free press-fit assembly, and Python statistical evaluation scripts.'
             ],
-            tags: ['v3', 'OpenSCAD', 'Assistive Tech', 'Ergonomic Design']
+            tags: ['v1.0', 'OpenSCAD', '3D Printing', 'Assistive Tech']
         },
         {
             id: 'motor-control',
@@ -72,12 +72,12 @@
             repoStatus: 'live',
             repoUrl: 'https://github.com/HuvDy/Advanced-Motor-Control-Solution',
             repoLabel: 'github.com/HuvDy/Advanced-Motor-Control-Solution',
-            summary: 'Motor speed regulation linking MATLAB control logic with Arduino PWM modulation for smooth electromechanical adjustments. Rebuilt v3.1 Arduino sketch + MATLAB controller.',
+            summary: 'Closed-loop DC motor speed control with 20 kHz Arduino PWM, 100 Hz quadrature-encoder PID loop, Åström–Hägglund relay auto-tuning, and MATLAB system identification dashboard.',
             highlights: [
-                'Reconstructed v3.1 Arduino PWM driver sketch and MATLAB serial control script.',
-                'Includes BOM, wiring map, and step-response test utility (original source files lost).'
+                'Firmware features feed-forward PID, anti-windup, setpoint ramping, E-stop/stall/watchdog protection, and C++ unit tests.',
+                'MATLAB toolkit covers FOPDT identification, SIMC/IMC/ZN tuning, PID simulation, live dashboard GUI, and Octave CI.'
             ],
-            tags: ['v3.1', 'MATLAB', 'Arduino', 'PWM']
+            tags: ['v3.1', 'Arduino', 'MATLAB', 'PID Control']
         },
         {
             id: 'kirby-bauer',
@@ -1096,7 +1096,7 @@
                 `;
             case 'u5':
                 return `
-                    <p>Reconstructed open-source repositories are published on GitHub for the Handheld Force Device (<strong>v2</strong>), HOLD-ON Pen (<strong>v3</strong>), and Motor Control (<strong>v3.1</strong>) projects since the original source files were lost. <strong>Low-Cost Kirby-Bauer Machine</strong> and <strong>GHBOT</strong> are private &mdash; details available upon request.</p>
+                    <p>Four open-source engineering repositories are live on GitHub with firmware, CAD, tests, documentation, and CI workflows. <strong>Low-Cost Kirby-Bauer Machine</strong> and <strong>GHBOT</strong> are private &mdash; details available upon request.</p>
                     <div class="ins-filter-row" role="group" aria-label="Filter projects">
                         <button type="button" class="ins-filter-btn ${currentProjectFilter === 'all' ? 'is-active' : ''}" data-pfilter="all">All (6)</button>
                         <button type="button" class="ins-filter-btn ${currentProjectFilter === 'embedded' ? 'is-active' : ''}" data-pfilter="embedded">Embedded</button>
