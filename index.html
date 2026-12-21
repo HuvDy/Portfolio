@@ -2,365 +2,349 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anuvind P – PhD Research Scholar | MEMS & Pyroelectric Energy Harvesting</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Anuvind P — Interactive Electronics &amp; Embedded Systems Workbench</title>
+    <meta name="description" content="Explore Anuvind P's interactive electronics workbench: PhD Research Scholar in PRISM Research Group (BITS Pilani Goa) working on fabrication of MEMS-based MFC, embedded hardware, automotive CAN/UDS, and ESP32 FOTA.">
+    <meta property="og:title" content="Anuvind P — Interactive Electronics &amp; Embedded Systems Workbench">
+    <meta property="og:description" content="An interactive PCB workbench portfolio covering microfabrication, MEMS-based MFC, ESP32 FOTA, automotive diagnostics, and PRISM Research Group at BITS Pilani Goa.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070C10'/%3E%3Crect x='6' y='6' width='20' height='20' rx='2' fill='none' stroke='%23E5A93C' stroke-width='1.5'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%2310B981' opacity='0.25' stroke='%2310B981' stroke-width='1.2'/%3E%3Cpath d='M16 2v4M16 26v4M2 16h4M26 16h4M10 2v4M22 2v4M10 26v4M22 26v4M2 10h4M2 22h4M26 10h4M26 22h4' stroke='%23E5A93C' stroke-width='1.2'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
-<body>
-    <!-- Header -->
-    <header class="header">
-        <nav class="nav">
-            <div class="nav-brand">
-                <a href="#home" class="brand-link">My Profile</a>
+<body class="state-landing">
+    <a class="skip-link" href="#plainViewBtn">Open readable portfolio view</a>
+
+    <!-- Full-Viewport Interactive PCB World -->
+    <div class="viewport" id="viewport">
+        <canvas id="pcbCanvas" aria-label="Interactive printed circuit board showing Anuvind P's research, experience, projects, skills, education, and contact modules. Drag to pan, scroll to zoom, or click any chip to inspect."></canvas>
+        <div class="vignette" aria-hidden="true"></div>
+        <div class="scan-grid" aria-hidden="true"></div>
+    </div>
+
+    <!-- Landing Viewport Overlay (Window to Mars–inspired corner brackets) -->
+    <section class="landing-overlay" id="landingOverlay" aria-label="Welcome">
+        <div class="viewfinder-card">
+            <span class="vf-corner vf-tl" aria-hidden="true"></span>
+            <span class="vf-corner vf-tr" aria-hidden="true"></span>
+            <span class="vf-corner vf-bl" aria-hidden="true"></span>
+            <span class="vf-corner vf-br" aria-hidden="true"></span>
+
+            <div class="vf-eyebrow">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>PRISM &middot; BITS PILANI GOA &middot; REV 2026</span>
             </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#education" class="nav-link">Education</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="nav-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
+            <h1 class="vf-title">Anuvind P</h1>
+            <p class="vf-subtitle">
+                PhD Research Scholar working on the fabrication of MEMS-based MFC. Embedded systems hardware, firmware, and automotive electronics.
+            </p>
+            <div class="vf-actions">
+                <button type="button" class="hud-btn hud-btn--gold" id="enterBoardBtn">Explore board</button>
+                <button type="button" class="hud-btn hud-btn--ghost" id="startTourFromLandingBtn">Guided tour</button>
+                <button type="button" class="hud-btn hud-btn--text" id="plainFromLandingBtn">Readable view</button>
             </div>
-        </nav>
+            <div class="vf-meta">
+                <span>Drag to pan &middot; Scroll to zoom &middot; Click any IC module</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top-Left Floating Dock -->
+    <header class="hud-top-left glass-dock" id="topLeftDock" aria-label="Primary controls">
+        <button type="button" class="hud-brand" id="brandHomeBtn" title="Return to full board view">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="9" y="9" width="6" height="6" fill="currentColor"/>
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+            <span>ANUVIND P</span>
+        </button>
+
+        <span class="dock-sep" aria-hidden="true"></span>
+
+        <div class="hud-mode-group" role="tablist" aria-label="Workspace mode">
+            <button type="button" class="mode-pill is-active" id="modeBoardBtn" role="tab" aria-selected="true">Board</button>
+            <button type="button" class="mode-pill" id="plainViewBtn" role="tab" aria-selected="false">Read</button>
+        </div>
+
+        <span class="dock-sep" aria-hidden="true"></span>
+
+        <button type="button" class="theme-btn" id="themeToggleBtn" aria-pressed="false" title="Switch between dark and light PCB theme" aria-label="Switch to light theme">
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.5"/>
+                <path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>
+            </svg>
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+            </svg>
+            <span id="themeLabel">Light</span>
+        </button>
+
+        <span class="dock-sep" aria-hidden="true"></span>
+
+        <button type="button" class="sound-btn" id="soundToggleBtn" aria-pressed="false" title="Toggle subtle lab synthesizer audio">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+                <path class="sound-wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/>
+            </svg>
+            <span id="soundLabel">Sound off</span>
+        </button>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Hi, I'm <span class="highlight">Anuvind</span></h1>
-            <div class="hero-subtitle">
-                <span class="typing-text"></span>
-                <span class="cursor">|</span>
+    <!-- Top-Right Live Telemetry Ticker Pill -->
+    <div class="hud-top-right glass-dock" id="topRightDock">
+        <div class="ticker-content">
+            <div class="ticker-top">
+                <span class="pulse-dot pulse-dot--live" aria-hidden="true"></span>
+                <span id="liveClock">IST --:--:--</span>
+                <span class="ticker-div">&middot;</span>
+                <span id="tickerTag">PRISM LAB</span>
             </div>
-            <p class="hero-description">
-                PhD Research Scholar at BITS Pilani, Goa Campus, working in Microfabrication, MEMS, and Pyroelectric Energy Harvesting under Dr. Vinayakumar. 
-                Background in embedded systems hardware design, PCB fabrication, and firmware development — bridging 
-                device-level engineering with cutting-edge micro-energy research.
-            </p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn btn--primary">View Projects</a>
-                <a href="#contact" class="btn btn--outline">Contact Me</a>
-            </div>
+            <p class="ticker-msg" id="tickerMsg">Fabrication of MEMS-based MFC &middot; BITS Pilani Goa</p>
         </div>
-        <div class="hero-scroll">
-            <span>Scroll Down</span>
-            <i class="fas fa-arrow-down"></i>
-        </div>
-    </section>
+        <button type="button" class="hud-btn hud-btn--gold hud-btn--sm" id="quickContactBtn">Connect</button>
+    </div>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>
-I am a PhD Research Scholar at BITS Pilani, K. K. Birla Goa Campus, working under Dr. Vinayakumar in the domain of Microfabrication, MEMS, and Pyroelectric Energy Harvesting. My doctoral research focuses on the design and fabrication of pyroelectric thin-film micro-devices for energy generation and self-powered sensing applications — a field at the intersection of micro-energy systems, advanced materials, and IoT hardware.
-                    </p>
-                    <p>
-Prior to my PhD, I completed an M.Tech in Electronics Design and Technology from NIT Calicut (CGPA: 8.04) and gained industry experience at Tata Elxsi, Trivandrum, where I worked on Flash Bootloader development and automotive diagnostics (CAN/UDS). My foundation in embedded systems hardware, PCB design, and sensor integration directly informs my approach to building functional, fabrication-ready micro-devices. I have also mentored 120+ students in embedded systems and hardware design through workshops and IEEE leadership roles.
-                    </p>
-                </div>
-                <div class="about-stats">
-                    <div class="stat">
-                        <h3>PhD</h3>
-                        <p>Research Scholar</p>
-                    </div>
-                    <div class="stat">
-                        <h3>120+</h3>
-                        <p>Students Mentored</p>
-                    </div>
-                    <div class="stat">
-                        <h3>8+</h3>
-                        <p>Projects Completed</p>
-                    </div>
+    <!-- Left Vertical Tools Rail -->
+    <aside class="hud-left-rail glass-dock" aria-label="Board navigation tools">
+        <button type="button" class="rail-btn" id="tourToggleBtn" title="Guided tour across the board" aria-label="Start guided tour">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                <line x1="4" y1="22" x2="4" y2="15"/>
+            </svg>
+        </button>
+        <button type="button" class="rail-btn" id="layersToggleBtn" title="Toggle PCB layers" aria-label="Toggle PCB layers" aria-expanded="false" aria-controls="layersPopover">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                <polyline points="2 17 12 22 22 17"/>
+                <polyline points="2 12 12 17 22 12"/>
+            </svg>
+        </button>
+        <button type="button" class="rail-btn" data-jump="u2" title="PRISM Research Group (bitsprism.in)" aria-label="Jump to PRISM Research Group">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>
+            </svg>
+        </button>
+        <button type="button" class="rail-btn" data-jump="u5" title="Projects &amp; GitHub Repositories" aria-label="Jump to Projects array">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="4" y="4" width="6" height="6" rx="1"/>
+                <rect x="14" y="4" width="6" height="6" rx="1"/>
+                <rect x="4" y="14" width="6" height="6" rx="1"/>
+                <rect x="14" y="14" width="6" height="6" rx="1"/>
+            </svg>
+        </button>
+        <button type="button" class="rail-btn" id="shareViewBtn" title="Copy link to current view" aria-label="Copy link to current board view">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/>
+                <line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/>
+            </svg>
+        </button>
+    </aside>
+
+    <!-- Layers Popover -->
+    <div class="layers-popover glass-dock" id="layersPopover" hidden>
+        <div class="popover-head">
+            <span>PCB LAYERS</span>
+            <button type="button" class="icon-close" id="layersCloseBtn" aria-label="Close layers menu">&times;</button>
+        </div>
+        <label class="layer-toggle">
+            <input type="checkbox" data-layer="pulses" checked>
+            <span>Signal pulses</span>
+        </label>
+        <label class="layer-toggle">
+            <input type="checkbox" data-layer="traces" checked>
+            <span>Copper bus routing</span>
+        </label>
+        <label class="layer-toggle">
+            <input type="checkbox" data-layer="silkscreen" checked>
+            <span>Silkscreen &amp; designators</span>
+        </label>
+        <label class="layer-toggle">
+            <input type="checkbox" data-layer="passives" checked>
+            <span>SMD passives &amp; vias</span>
+        </label>
+        <label class="layer-toggle">
+            <input type="checkbox" data-layer="grid" checked>
+            <span>Millimeter grid</span>
+        </label>
+    </div>
+
+    <!-- Right Vertical Board Controls Rail -->
+    <aside class="hud-right-rail glass-dock" aria-label="Camera controls">
+        <button type="button" class="rail-btn" id="zoomInBtn" title="Zoom in" aria-label="Zoom in">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+        </button>
+        <button type="button" class="rail-btn" id="zoomOutBtn" title="Zoom out" aria-label="Zoom out">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+        </button>
+        <button type="button" class="rail-btn" id="resetViewBtn" title="Reset view" aria-label="Reset camera view">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="7"/>
+                <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+            </svg>
+        </button>
+        <button type="button" class="rail-btn" id="fullscreenBtn" title="Toggle fullscreen" aria-label="Toggle fullscreen">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+        </button>
+    </aside>
+
+    <!-- Floating Guided Tour Card (Window to Mars style) -->
+    <div class="tour-card glass-dock" id="tourCard" hidden aria-live="polite">
+        <div class="tour-head">
+            <span id="tourStepMeta">BOARD TOUR &middot; 1/6</span>
+            <button type="button" class="icon-close" id="tourCloseBtn" aria-label="Exit guided tour">&times;</button>
+        </div>
+        <h3 id="tourTitle"></h3>
+        <p id="tourBody"></p>
+        <div class="tour-actions">
+            <button type="button" class="hud-btn hud-btn--ghost hud-btn--sm" id="tourPrevBtn">&larr; Previous</button>
+            <button type="button" class="hud-btn hud-btn--gold hud-btn--sm" id="tourNextBtn">Next &rarr;</button>
+        </div>
+    </div>
+
+    <!-- Bottom-Left Anchor Readout -->
+    <div class="hud-readout" id="hudReadout">
+        <div class="readout-eyebrow" id="readoutEyebrow">KOZHIKODE &middot; GOA &middot; BOARD ACTIVE</div>
+        <div class="readout-big">
+            <span class="readout-prefix" id="readoutPrefix">NODE</span>
+            <span class="readout-num" id="readoutNum">ALL</span>
+        </div>
+    </div>
+
+    <!-- Bottom Full-Width Scrubbable Timeline Dock -->
+    <div class="hud-timeline glass-dock" id="timelineDock" aria-label="Career and education timeline">
+        <button type="button" class="play-btn" id="playJourneyBtn" aria-label="Play journey across timeline" aria-pressed="false">
+            <svg class="play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6,4 20,12 6,20"/>
+            </svg>
+        </button>
+
+        <div class="timeline-track-wrap">
+            <div class="timeline-ticks" id="timelineTicks"></div>
+            <input type="range" id="timelineSlider" min="0" max="6" step="1" value="6" aria-label="Scrub career milestones from 2017 to 2026">
+        </div>
+
+        <div class="timeline-coords" id="boardCoords">
+            <span id="coordText">X 0.0 &middot; Y 0.0 mm</span>
+            <span id="zoomText">100%</span>
+        </div>
+    </div>
+
+    <!-- Right Slide-Out Module Inspector Drawer -->
+    <aside class="inspector glass-dock" id="inspectorDrawer" role="dialog" aria-modal="false" aria-labelledby="inspectorTitle" hidden>
+        <div class="inspector-head">
+            <div>
+                <span class="inspector-ref" id="inspectorRef">U1</span>
+                <span class="inspector-kind" id="inspectorKind">CORE MCU</span>
+            </div>
+            <button type="button" class="icon-close" id="inspectorCloseBtn" aria-label="Close inspector panel">&times;</button>
+        </div>
+        <h2 class="inspector-title" id="inspectorTitle"></h2>
+        <div class="inspector-body" id="inspectorBody"></div>
+    </aside>
+
+    <!-- Plain Readable Portfolio Sheet (Recruiter / Print / Accessibility View) -->
+    <div class="plain-modal" id="plainModal" role="dialog" aria-modal="true" aria-labelledby="plainTitle" hidden>
+        <div class="plain-sheet">
+            <div class="plain-bar">
+                <span class="plain-label">READABLE RESUME &amp; PORTFOLIO VIEW</span>
+                <div class="plain-bar-actions">
+                    <button type="button" class="hud-btn hud-btn--ghost hud-btn--sm" id="printBtn">Print / Save PDF</button>
+                    <button type="button" class="hud-btn hud-btn--gold hud-btn--sm" id="plainCloseBtn">Back to board</button>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <h2 class="section-title">Experience</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Project Intern</h3>
-                        <h4>Tata Elxsi • Trivandrum</h4>
-                        <span class="timeline-date">May 2024 – November 2024</span>
-                        <ul class="achievements">
-                            <li>Developed a Flash Bootloader with real-time debugging, enhancing ECU startup performance</li>
-                            <li>Implemented CAN Communication and integrated UDS Protocol for automotive diagnostics</li>
-                            <li>Ensured compliance with industry standards for automotive systems</li>
+            <div class="plain-content" id="plainContent">
+                <h1 id="plainTitle">Anuvind P</h1>
+                <p class="plain-role">PhD Research Scholar &mdash; Fabrication of MEMS-based MFC &middot; PRISM Research Group, BITS Pilani, K. K. Birla Goa Campus</p>
+                <p class="plain-links">
+                    <a href="mailto:anuvindsasi10@gmail.com">anuvindsasi10@gmail.com</a> &middot;
+                    <a href="https://bitsprism.in/" target="_blank" rel="noopener noreferrer">bitsprism.in</a> &middot;
+                    <a href="https://github.com/HuvDy" target="_blank" rel="noopener noreferrer">github.com/HuvDy</a> &middot;
+                    <a href="https://www.linkedin.com/in/anuvind10/" target="_blank" rel="noopener noreferrer">linkedin.com/in/anuvind10</a> &middot;
+                    Kozhikode, Kerala, India
+                </p>
+
+                <section>
+                    <h2>About</h2>
+                    <p>PhD Research Scholar at BITS Pilani, K. K. Birla Goa Campus under Dr. Vinaya Kumar K B in the PRISM Research Group, working on the fabrication of MEMS-based MFC. Holds an M.Tech in Electronics Design and Technology from NIT Calicut (CGPA 8.04) and industry experience at Tata Elxsi, Trivandrum (Flash Bootloader, CAN/UDS diagnostics). Mentored 120+ students in embedded systems and hardware design through workshops and IEEE leadership roles.</p>
+                </section>
+
+                <section>
+                    <h2>Current Research Team &mdash; PRISM</h2>
+                    <p><strong>Precision Research in Integrated Sensing &amp; Microsystems</strong> (<a href="https://bitsprism.in/" target="_blank" rel="noopener noreferrer">bitsprism.in</a>) &mdash; Dept. of Electrical &amp; Electronics Engineering, BITS Pilani, K. K. Birla Goa Campus. Led by Dr. Vinaya Kumar K B and Dr. V S N Sitaram Gupta Vangeti. Focus: MEMS, printed and flexible electronics, wearable health devices, gas and environmental sensing, and microfluidic systems. My research focus: Fabrication of MEMS-based MFC (MEMS-based flow sensors).</p>
+                </section>
+
+                <section>
+                    <h2>Experience</h2>
+                    <div class="plain-entry">
+                        <strong>Project Intern &mdash; Tata Elxsi, Trivandrum</strong> <span>May 2024 &ndash; Nov 2024</span>
+                        <ul>
+                            <li>Developed a Flash Bootloader with real-time debugging to improve ECU startup performance.</li>
+                            <li>Implemented CAN communication and integrated the UDS protocol for automotive diagnostics.</li>
+                            <li>Ensured compliance with industry standards for automotive embedded systems.</li>
                         </ul>
                     </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Design Intern </h3>
-                        <h4>Revertech IT Solutions Pvt Ltd • Kochi</h4>
-                        <span class="timeline-date">2022 – 2023</span>
-                        <ul class="achievements">
-                            <li>Led multiple workshops, mentoring 120+ students in embedded system development</li>
-                            <li>Spearheaded hardware and software design for IoT-based projects</li>
-                            <li>Managed cross-functional teams and project deliverables</li>
+                    <div class="plain-entry">
+                        <strong>Design Intern &mdash; Revertech IT Solutions Pvt Ltd, Kochi</strong> <span>2022 &ndash; 2023</span>
+                        <ul>
+                            <li>Led workshops mentoring 120+ students in embedded system development.</li>
+                            <li>Directed hardware and software design for IoT-based engineering projects.</li>
+                            <li>Managed cross-functional teams and project deliverables.</li>
                         </ul>
                     </div>
-                </div>
+                </section>
+
+                <section>
+                    <h2>Selected Projects</h2>
+                    <ul class="plain-projects">
+                        <li><strong>ESP32 FOTA (Firmware Over-The-Air)</strong> &mdash; Authenticated wireless <code>.bin</code> updates, responsive web UI, mDNS, live status dashboard. <a href="https://github.com/HuvDy/FOTA_ESP" target="_blank" rel="noopener noreferrer">github.com/HuvDy/FOTA_ESP</a></li>
+                        <li><strong>Handheld Force Measuring Device (v2)</strong> &mdash; STM32 Blue Pill + FSR real-time force monitoring for physiotherapy. <em>(Reconstructed v2 repo ready to publish)</em></li>
+                        <li><strong>HOLD-ON Assistive Pen (v3)</strong> &mdash; Ergonomic pen prototype for individuals with cerebral palsy. <em>(Reconstructed v3 repo ready to publish)</em></li>
+                        <li><strong>Advanced Motor Control Solution (v3.1)</strong> &mdash; MATLAB and Arduino PWM motor speed control. <em>(Reconstructed v3.1 repo ready to publish)</em></li>
+                        <li><strong>Low-Cost Kirby-Bauer Machine</strong> &mdash; YOLO v8 model and GUI for diffusion zone detection. <em>(Details available on request)</em></li>
+                        <li><strong>GHBOT (Greenhouse Bot)</strong> &mdash; Autonomous greenhouse crop-harvesting robot. <em>(Details available on request)</em></li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Technical Skills</h2>
+                    <p><strong>Languages:</strong> Verilog, Embedded C, C, C++, Python, MATLAB</p>
+                    <p><strong>EDA &amp; Tools:</strong> Cadence Virtuoso, Xilinx Vivado, STM32CubeIDE, Keil, Ansys, Proteus, Vector CANoe</p>
+                    <p><strong>Hardware:</strong> ARM Cortex, STM32, ESP32, Arduino, Raspberry Pi, S32K3X4EVB-Q172</p>
+                    <p><strong>Core:</strong> Firmware Development, OTA / FOTA Updates, RTOS, Automotive Diagnostics, SPI / I2C, UDS Protocol, VLSI Design</p>
+                </section>
+
+                <section>
+                    <h2>Education</h2>
+                    <ul class="plain-projects">
+                        <li><strong>PhD, Fabrication of MEMS-based MFC</strong> &mdash; BITS Pilani, K. K. Birla Goa Campus (2025 &ndash; Present)</li>
+                        <li><strong>M.Tech, Electronics Design and Technology</strong> &mdash; NIT Calicut (2023 &ndash; 2025) &middot; CGPA 8.04</li>
+                        <li><strong>B.Tech, Electronics and Communication Engineering</strong> &mdash; M Dasan Institute of Technology (2019 &ndash; 2023) &middot; CGPA 7.38</li>
+                        <li><strong>Higher Secondary</strong> &mdash; Rahmaniya VHSE (2017 &ndash; 2019) &middot; 93%</li>
+                        <li><strong>Secondary (CBSE)</strong> &mdash; Bee Line Public School (2017) &middot; 95%</li>
+                    </ul>
+                </section>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Programming Languages</h3>
-                    <div class="skill-items">
-                        <span class="skill-tag">Verilog</span>
-                        <span class="skill-tag">Embedded C</span>
-                        <span class="skill-tag">C</span>
-                        <span class="skill-tag">C++</span>
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">MATLAB</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Development Tools</h3>
-                    <div class="skill-items">
-                        <span class="skill-tag">Cadence Virtuoso</span>
-                        <span class="skill-tag">Xilinx Vivado</span>
-                        <span class="skill-tag">STM32 Cube IDE</span>
-                        <span class="skill-tag">Keil</span>
-                        <span class="skill-tag">Ansys</span>
-                        <span class="skill-tag">Proteus</span>
-                        <span class="skill-tag">Vector CANoe</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Hardware Platforms</h3>
-                    <div class="skill-items">
-                        <span class="skill-tag">ARM Cortex</span>
-                        <span class="skill-tag">STM32</span>
-                        <span class="skill-tag">Arduino</span>
-                        <span class="skill-tag">Raspberry Pi</span>
-                        <span class="skill-tag">S32K3X4EVB-Q172</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Core Concepts</h3>
-                    <div class="skill-items">
-                        <span class="skill-tag">Firmware Development</span>
-                        <span class="skill-tag">RTOS</span>
-                        <span class="skill-tag">Automotive Diagnostics</span>
-                        <span class="skill-tag">SPI/I2C</span>
-                        <span class="skill-tag">UDS Protocol</span>
-                        <span class="skill-tag">VLSI Design</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>Low-Cost Kirby-Bauer Machine</h3>
-                        <span class="project-category">AI & Machine Learning</span>
-                    </div>
-                    <p>Developed an ML model using YOLO v8 to identify diffusion region boundaries with GUI interface.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">YOLO v8</span>
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">GUI</span>
-                        <span class="tech-tag">Medical Automation</span>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>GHBOT (Greenhouse Bot)</h3>
-                        <span class="project-category">Major Project</span>
-                    </div>
-                    <p>Developed an autonomous greenhouse robot for crop harvesting, reducing manual labor.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Embedded Systems</span>
-                        <span class="tech-tag">Robotics</span>
-                        <span class="tech-tag">Automation</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>Handheld Force Measuring Device</h3>
-                        <span class="project-category">Embedded Systems</span>
-                    </div>
-                    <p>Developed using STM32 Blue Pill and Force Sensing Resistors (FSRs) for real-time force monitoring in physiotherapy.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">STM32</span>
-                        <span class="tech-tag">I2C</span>
-                        <span class="tech-tag">FSR Sensors</span>
-                        <span class="tech-tag">Medical Devices</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>HOLD-ON – Assistive Pen</h3>
-                        <span class="project-category">Assistive Technology</span>
-                    </div>
-                    <p>Designed a pen prototype for individuals with cerebral palsy, improving grip stability and control.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Assistive Technology</span>
-                        <span class="tech-tag">Medical Devices</span>
-                        <span class="tech-tag">Ergonomic Design</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>Advanced Motor Control Solution</h3>
-                        <span class="project-category">Control Systems</span>
-                    </div>
-                    <p>Implemented motor speed control using MATLAB and Arduino, leveraging PWM for precise adjustments.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">MATLAB</span>
-                        <span class="tech-tag">Arduino</span>
-                        <span class="tech-tag">PWM</span>
-                        <span class="tech-tag">Motor Control</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>3-Bit Asynchronous Up-Counter</h3>
-                        <span class="project-category">Digital IC Design</span>
-                    </div>
-                    <p>Designed and simulated using Cadence Virtuoso with static CMOS logic.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Cadence Virtuoso</span>
-                        <span class="tech-tag">VLSI</span>
-                        <span class="tech-tag">Digital Design</span>
-                        <span class="tech-tag">CMOS</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education" class="education">
-        <div class="container">
-            <h2 class="section-title">Education</h2>
-            <div class="education-grid">
-                <div class="education-card">
-                    <h3>PhD – Microfabrication, MEMS &amp; Pyroelectric Energy Harvesting</h3>
-                    <h4>BITS Pilani, K. K. Birla Goa Campus</h4>
-                    <span class="duration">2025 – Present</span>
-                    <span class="grade"> </span>
-                </div>
-                <div class="education-card">
-                    <h3>M.Tech – Electronics Design and Technology</h3>
-                    <h4>National Institute of Technology, Calicut</h4>
-                    <span class="duration">2023 – 2025</span>
-                    <span class="grade">CGPA: 8.04</span>
-                </div>
-                <div class="education-card">
-                    <h3>B.Tech – Electronics and Communication Engineering</h3>
-                    <h4>M Dasan Institute of Technology</h4>
-                    <span class="duration">2019 – 2023</span>
-                    <span class="grade">CGPA: 7.38</span>
-                </div>
-                <div class="education-card">
-                    <h3>Higher Secondary Education</h3>
-                    <h4>Rahmaniya VHSE</h4>
-                    <span class="duration">2017 – 2019</span>
-                    <span class="grade">93%</span>
-                </div>
-                <div class="education-card">
-                    <h3>Secondary Education</h3>
-                    <h4>Bee Line Public School (CBSE)</h4>
-                    <span class="duration">2017</span>
-                    <span class="grade">95%</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="contact-intro">
-                I'm always open to research collaborations, fellowship opportunities, and meaningful projects.
-                Feel free to reach out if you'd like to discuss MEMS, pyroelectric energy harvesting, embedded systems, or potential research exchanges.
-            </p>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <a href="mailto:anuvindsasi10@gmail.com">anuvindsasi10@gmail.com</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fab fa-github"></i>
-                        <a href="https://github.com/HuvDy" target="_blank">https://github.com/HuvDy</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fab fa-linkedin"></i>
-                        <a href="https://www.linkedin.com/in/anuvind10/" target="_blank">https://www.linkedin.com/in/anuvind10/</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Kozhikode ,Kerala, India</span>
-                    </div>
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/anuvind10/" target="_blank" class="social-link">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="https://github.com/HuvDy" target="_blank" class="social-link">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="mailto:anuvindsasi10@gmail.com" class="social-link">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                    </div>
-                </div>
-                <form class="contact-form">
-                    <div class="form-group">
-                        <input type="text" class="form-control" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" class="form-control" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="text" class="form-control" placeholder="Subject" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn--primary btn--full-width">Send Message</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Scroll to Top Button -->
-    <button class="scroll-top" id="scrollTop">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+    <!-- Toast -->
+    <div class="toast glass-dock" id="toast" role="status" aria-live="polite" hidden></div>
 
     <script src="app.js"></script>
 </body>
