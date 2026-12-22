@@ -195,7 +195,7 @@
             label: 'EDUCATION',
             sub: '2017 → PRESENT',
             pkg: 'ROM-8',
-            readout: '2025',
+            readout: '2026',
             prefix: 'PHD',
             eyebrow: 'ACADEMIC TIMELINE · BITS GOA & NIT CALICUT',
             x: 920, y: 180, w: 250, h: 145,
@@ -241,8 +241,8 @@
         { year: '2022', label: 'Revertech', nodeId: 'u3', desc: 'Design Intern at Revertech IT Solutions — 120+ students mentored' },
         { year: '2023', label: 'NIT Calicut', nodeId: 'u7', desc: 'Started M.Tech in Electronics Design & Technology (CGPA 8.04)' },
         { year: '2024', label: 'Tata Elxsi', nodeId: 'u3', desc: 'Project Intern — Flash Bootloader & CAN/UDS diagnostics' },
-        { year: '2025', label: 'PhD PRISM', nodeId: 'u2', desc: 'Joined PRISM Research Group, BITS Pilani Goa (MEMS-based MFC)' },
-        { year: '2026', label: 'Live', nodeId: 'u4', desc: 'Active workbench & ESP32 FOTA open-source repo' }
+        { year: '2025', label: 'M.Tech', nodeId: 'u7', desc: 'Completed M.Tech at NIT Calicut (CGPA 8.04)' },
+        { year: '2026', label: 'PhD PRISM', nodeId: 'u2', desc: 'Joined PRISM Research Group, BITS Pilani Goa (Jan 2026 – Present)' }
     ];
 
     const TOUR_STEPS = [
@@ -1129,7 +1129,7 @@
             case 'u7':
                 return `
                     <dl class="ins-kv">
-                        <div><dt>2025 &ndash; Now</dt><dd><strong>PhD, Fabrication of MEMS-based MFC</strong><br>BITS Pilani, Goa &middot; PRISM</dd></div>
+                        <div><dt>Jan 2026 &ndash; Now</dt><dd><strong>PhD, Fabrication of MEMS-based MFC</strong><br>BITS Pilani, Goa &middot; PRISM</dd></div>
                         <div><dt>2023 &ndash; 2025</dt><dd><strong>M.Tech, Electronics Design &amp; Tech</strong><br>NIT Calicut &middot; CGPA 8.04</dd></div>
                         <div><dt>2019 &ndash; 2023</dt><dd><strong>B.Tech, ECE</strong><br>M Dasan Institute of Tech &middot; CGPA 7.38</dd></div>
                         <div><dt>2017 &ndash; 2019</dt><dd><strong>Higher Secondary</strong><br>Rahmaniya VHSE &middot; 93%</dd></div>
