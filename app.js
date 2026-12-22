@@ -17,6 +17,22 @@
 
     const PROJECTS = [
         {
+            id: 'notelocal',
+            title: 'NoteLocal — Local AI Video-to-Text (v1.0)',
+            version: 'v1.0',
+            domain: 'Local AI & Software',
+            cat: 'ai-medical',
+            repoStatus: 'live',
+            repoUrl: 'https://github.com/HuvDy/NoteLocal',
+            repoLabel: 'github.com/HuvDy/NoteLocal',
+            summary: 'Free, private, pip-installable alternative to NoteGPT built with faster-whisper (int8 CPU) and FastAPI. Converts local media or YouTube URLs into synced transcripts, subtitles, summaries, flashcards, and study notes.',
+            highlights: [
+                'Batch queue, 99+ language auto-detect, optional local Ollama or OpenAI-compatible API, and .txt/.srt/.vtt/.md/.json exports.',
+                'Packaged with pyproject.toml (`notelocal` CLI), 1-click Windows/macOS/Linux installers, unit tests, and GitHub Actions wheel releases.'
+            ],
+            tags: ['v1.0', 'Python', 'FastAPI', 'Whisper']
+        },
+        {
             id: 'fota-esp',
             title: 'ESP32 FOTA (Firmware Over-The-Air)',
             domain: 'Embedded & IoT',
@@ -167,11 +183,11 @@
             id: 'u5',
             ref: 'U5',
             label: 'PROJECTS',
-            sub: '6 SYSTEMS · ARRAY',
-            pkg: 'ARRAY-6',
-            readout: '06',
+            sub: '7 SYSTEMS · ARRAY',
+            pkg: 'ARRAY-7',
+            readout: '07',
             prefix: 'BANK',
-            eyebrow: 'EMBEDDED, IOT, AI & ROBOTICS PROJECTS',
+            eyebrow: 'AI, EMBEDDED, IOT & ROBOTICS PROJECTS',
             x: 1380, y: 740, w: 280, h: 185,
             accent: '#e5a93c',
             pins: 8
@@ -250,12 +266,13 @@
         { nodeId: 'u2', title: 'PRISM Research Group', body: 'Part of Precision Research in Integrated Sensing & Microsystems (bitsprism.in), led by Dr. Vinaya Kumar K B and Dr. V S N Sitaram Gupta Vangeti.' },
         { nodeId: 'u3', title: 'Automotive Bus — Experience', body: 'At Tata Elxsi, built a Flash Bootloader with real-time debugging and CAN/UDS diagnostics. Previously mentored 120+ students in embedded systems at Revertech.' },
         { nodeId: 'u4', title: 'ESP32 FOTA — Live on GitHub', body: 'Wireless firmware over-the-air update system featuring authenticated .bin uploads, mDNS discovery, drag-and-drop UI, and live device telemetry on HuvDy/FOTA_ESP.' },
-        { nodeId: 'u5', title: 'Projects Array', body: 'Six engineering projects across embedded IoT, medical automation, assistive technology, and robotics — with repo scaffolds prepared and private builds available on request.' },
+        { nodeId: 'u5', title: 'Projects Array', body: 'Seven engineering & AI projects across local Whisper tooling, embedded IoT, medical automation, assistive technology, and robotics — 5 live on GitHub and 2 private builds available on request.' },
         { nodeId: 'u8', title: 'External I/O — Connect', body: 'Reach out for research collaborations, fellowships, or hardware engineering projects via email, LinkedIn, GitHub, or PRISM.' }
     ];
 
     const TICKER_ITEMS = [
         { tag: 'PRISM LAB', msg: 'Fabrication of MEMS-based MFC · BITS Pilani Goa' },
+        { tag: 'NOTELOCAL', msg: 'Free local AI video-to-text package live at github.com/HuvDy/NoteLocal' },
         { tag: 'ESP32 FOTA', msg: 'Open-source OTA firmware live at github.com/HuvDy/FOTA_ESP' },
         { tag: 'AUTOMOTIVE', msg: 'Flash Bootloader & CAN / UDS · Tata Elxsi (2024)' },
         { tag: 'MENTORING', msg: '120+ students trained in embedded hardware & IoT' }
@@ -1091,16 +1108,16 @@
                     </div>
                     <div class="ins-actions">
                         <a href="https://github.com/HuvDy/FOTA_ESP" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn--gold hud-btn--sm">Open HuvDy/FOTA_ESP</a>
-                        <button type="button" class="hud-btn hud-btn--ghost hud-btn--sm" data-nav="u5">All 6 projects</button>
+                        <button type="button" class="hud-btn hud-btn--ghost hud-btn--sm" data-nav="u5">All 7 projects</button>
                     </div>
                 `;
             case 'u5':
                 return `
-                    <p>Four open-source engineering repositories are live on GitHub with firmware, CAD, tests, documentation, and CI workflows. <strong>Low-Cost Kirby-Bauer Machine</strong> and <strong>GHBOT</strong> are private &mdash; details available upon request.</p>
+                    <p>Five open-source repositories are live on GitHub with installable packages, firmware, CAD, tests, documentation, and CI workflows. <strong>Low-Cost Kirby-Bauer Machine</strong> and <strong>GHBOT</strong> are private &mdash; details available upon request.</p>
                     <div class="ins-filter-row" role="group" aria-label="Filter projects">
-                        <button type="button" class="ins-filter-btn ${currentProjectFilter === 'all' ? 'is-active' : ''}" data-pfilter="all">All (6)</button>
+                        <button type="button" class="ins-filter-btn ${currentProjectFilter === 'all' ? 'is-active' : ''}" data-pfilter="all">All (7)</button>
                         <button type="button" class="ins-filter-btn ${currentProjectFilter === 'embedded' ? 'is-active' : ''}" data-pfilter="embedded">Embedded</button>
-                        <button type="button" class="ins-filter-btn ${currentProjectFilter === 'ai-medical' ? 'is-active' : ''}" data-pfilter="ai-medical">Medical / AI</button>
+                        <button type="button" class="ins-filter-btn ${currentProjectFilter === 'ai-medical' ? 'is-active' : ''}" data-pfilter="ai-medical">AI / Medical</button>
                         <button type="button" class="ins-filter-btn ${currentProjectFilter === 'control' ? 'is-active' : ''}" data-pfilter="control">Control</button>
                     </div>
                     <div id="insProjectsList" style="display:flex;flex-direction:column;gap:12px;">
