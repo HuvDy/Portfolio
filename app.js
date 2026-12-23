@@ -17,6 +17,38 @@
 
     const PROJECTS = [
         {
+            id: 'citavex',
+            title: 'Citavex — Offline Reference Manager & AI Copilot (v1.0)',
+            version: 'v1.0',
+            domain: 'Academic AI & Research',
+            cat: 'ai-medical',
+            repoStatus: 'live',
+            repoUrl: 'https://github.com/HuvDy/Citavex',
+            repoLabel: 'github.com/HuvDy/Citavex',
+            summary: 'Free, open-source, offline-first Mendeley alternative with a 3-pane PDF library, watched inbox, Literature Review Matrix, APA/IEEE/BibTeX/RIS citations, local Ollama AI Copilot (improves from user feedback), on-demand domain alerts, and 29 academic research skills.',
+            highlights: [
+                'Zero background internet calls — stores PDFs locally or inside Google Drive / OneDrive / Dropbox sync folders with safe local SQLite.',
+                'Includes downloadable Citavex-v1.0.zip release, 1-click Windows/macOS/Linux setup scripts, and JSONL training data export.'
+            ],
+            tags: ['v1.0', 'Python', 'Ollama', 'Offline-First']
+        },
+        {
+            id: 'fresherpulse',
+            title: 'fresherpulse.ai — ATS Score Checker',
+            version: 'Live',
+            domain: 'Web & Career AI',
+            cat: 'ai-medical',
+            repoStatus: 'live',
+            repoUrl: 'https://huvdy.github.io/resume_checker/',
+            repoLabel: 'huvdy.github.io/resume_checker',
+            summary: 'Privacy-first, 100% client-side ATS Resume Score Checker & optimizer. Parses PDF, DOCX, TXT, or pasted resumes in-browser with deterministic 5-pillar scoring, real-time keyword score simulator, interactive fix checklist, dynamic bullet audit, and System/Light/Dark themes.',
+            highlights: [
+                'Zero accounts, zero server uploads, unlimited scans, and optional user-supplied Gemini API key for AI bullet rewrites.',
+                'Includes local scan history, score delta tracking, ATS plain-text preview, and Markdown/JSON/PDF report exports.'
+            ],
+            tags: ['Live App', 'JavaScript', 'PDF.js', 'ATS']
+        },
+        {
             id: 'notelocal',
             title: 'NoteLocal — Local AI Video-to-Text (v1.0)',
             version: 'v1.0',
@@ -183,9 +215,9 @@
             id: 'u5',
             ref: 'U5',
             label: 'PROJECTS',
-            sub: '7 SYSTEMS · ARRAY',
-            pkg: 'ARRAY-7',
-            readout: '07',
+            sub: '9 SYSTEMS · ARRAY',
+            pkg: 'ARRAY-9',
+            readout: '09',
             prefix: 'BANK',
             eyebrow: 'AI, EMBEDDED, IOT & ROBOTICS PROJECTS',
             x: 1380, y: 740, w: 280, h: 185,
@@ -266,12 +298,14 @@
         { nodeId: 'u2', title: 'PRISM Research Group', body: 'Part of Precision Research in Integrated Sensing & Microsystems (bitsprism.in), led by Dr. Vinaya Kumar K B and Dr. V S N Sitaram Gupta Vangeti.' },
         { nodeId: 'u3', title: 'Automotive Bus — Experience', body: 'At Tata Elxsi, built a Flash Bootloader with real-time debugging and CAN/UDS diagnostics. Previously mentored 120+ students in embedded systems at Revertech.' },
         { nodeId: 'u4', title: 'ESP32 FOTA — Live on GitHub', body: 'Wireless firmware over-the-air update system featuring authenticated .bin uploads, mDNS discovery, drag-and-drop UI, and live device telemetry on HuvDy/FOTA_ESP.' },
-        { nodeId: 'u5', title: 'Projects Array', body: 'Seven engineering & AI projects across local Whisper tooling, embedded IoT, medical automation, assistive technology, and robotics — 5 live on GitHub and 2 private builds available on request.' },
+        { nodeId: 'u5', title: 'Projects Array', body: 'Nine engineering & AI projects across offline research tooling (Citavex), career ATS AI (fresherpulse.ai), local Whisper notes (NoteLocal), embedded IoT, medical automation, assistive technology, and robotics — 7 live on GitHub and 2 private builds available on request.' },
         { nodeId: 'u8', title: 'External I/O — Connect', body: 'Reach out for research collaborations, fellowships, or hardware engineering projects via email, LinkedIn, GitHub, or PRISM.' }
     ];
 
     const TICKER_ITEMS = [
         { tag: 'PRISM LAB', msg: 'Fabrication of MEMS-based MFC · BITS Pilani Goa' },
+        { tag: 'CITAVEX', msg: 'Offline-first reference manager & local AI copilot · github.com/HuvDy/Citavex' },
+        { tag: 'FRESHERPULSE', msg: 'Free client-side ATS score checker · huvdy.github.io/resume_checker' },
         { tag: 'NOTELOCAL', msg: 'Free local AI video-to-text package live at github.com/HuvDy/NoteLocal' },
         { tag: 'ESP32 FOTA', msg: 'Open-source OTA firmware live at github.com/HuvDy/FOTA_ESP' },
         { tag: 'AUTOMOTIVE', msg: 'Flash Bootloader & CAN / UDS · Tata Elxsi (2024)' },
@@ -1108,14 +1142,14 @@
                     </div>
                     <div class="ins-actions">
                         <a href="https://github.com/HuvDy/FOTA_ESP" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn--gold hud-btn--sm">Open HuvDy/FOTA_ESP</a>
-                        <button type="button" class="hud-btn hud-btn--ghost hud-btn--sm" data-nav="u5">All 7 projects</button>
+                        <button type="button" class="hud-btn hud-btn--ghost hud-btn--sm" data-nav="u5">All 9 projects</button>
                     </div>
                 `;
             case 'u5':
                 return `
-                    <p>Five open-source repositories are live on GitHub with installable packages, firmware, CAD, tests, documentation, and CI workflows. <strong>Low-Cost Kirby-Bauer Machine</strong> and <strong>GHBOT</strong> are private &mdash; details available upon request.</p>
+                    <p>Seven open-source repositories are live on GitHub with installable packages, live web apps, firmware, CAD, tests, documentation, and CI workflows. <strong>Low-Cost Kirby-Bauer Machine</strong> and <strong>GHBOT</strong> are private &mdash; details available upon request.</p>
                     <div class="ins-filter-row" role="group" aria-label="Filter projects">
-                        <button type="button" class="ins-filter-btn ${currentProjectFilter === 'all' ? 'is-active' : ''}" data-pfilter="all">All (7)</button>
+                        <button type="button" class="ins-filter-btn ${currentProjectFilter === 'all' ? 'is-active' : ''}" data-pfilter="all">All (9)</button>
                         <button type="button" class="ins-filter-btn ${currentProjectFilter === 'embedded' ? 'is-active' : ''}" data-pfilter="embedded">Embedded</button>
                         <button type="button" class="ins-filter-btn ${currentProjectFilter === 'ai-medical' ? 'is-active' : ''}" data-pfilter="ai-medical">AI / Medical</button>
                         <button type="button" class="ins-filter-btn ${currentProjectFilter === 'control' ? 'is-active' : ''}" data-pfilter="control">Control</button>
