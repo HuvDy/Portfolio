@@ -192,22 +192,22 @@
             readout: 'U1',
             prefix: 'CORE',
             eyebrow: 'BITS PILANI GOA · NIT CALICUT · 120+ MENTORED',
-            x: 880, y: 540, w: 300, h: 210,
+            x: 940, y: 525, w: 320, h: 220,
             accent: '#e5a93c',
             pins: 10
         },
         {
-            id: 'u2',
-            ref: 'U2',
-            label: 'PRISM LAB',
-            sub: 'BITSPRISM.IN',
-            pkg: 'BGA-48',
-            readout: 'LAB',
-            prefix: 'TEAM',
-            eyebrow: 'PRECISION RESEARCH IN INTEGRATED SENSING & MICROSYSTEMS',
-            x: 1380, y: 310, w: 260, h: 165,
-            accent: '#10b981',
-            pins: 8
+            id: 'u7',
+            ref: 'U7',
+            label: 'EDUCATION',
+            sub: '2017 → PRESENT',
+            pkg: 'ROM-8',
+            readout: '2026',
+            prefix: 'PHD',
+            eyebrow: 'ACADEMIC TIMELINE · BITS GOA & NIT CALICUT',
+            x: 965, y: 175, w: 270, h: 150,
+            accent: '#c26d35',
+            pins: 7
         },
         {
             id: 'u3',
@@ -218,34 +218,21 @@
             readout: '2024',
             prefix: 'EXP',
             eyebrow: 'AUTOMOTIVE BOOTLOADER & EMBEDDED MENTORING',
-            x: 430, y: 330, w: 260, h: 165,
+            x: 430, y: 315, w: 270, h: 170,
             accent: '#38bdf8',
             pins: 8
         },
         {
-            id: 'u4',
-            ref: 'U4',
-            label: 'GITHUB HUB',
-            sub: '7 REPOS · DOWNLOADS',
-            pkg: 'REPO-HUB',
-            readout: 'HUB',
-            prefix: 'GIT',
-            eyebrow: 'ALL PUBLIC PROJECTS · LIVE LINKS & ZIP DOWNLOADS',
-            x: 430, y: 760, w: 260, h: 165,
+            id: 'u2',
+            ref: 'U2',
+            label: 'PRISM LAB',
+            sub: 'BITSPRISM.IN',
+            pkg: 'BGA-48',
+            readout: 'LAB',
+            prefix: 'TEAM',
+            eyebrow: 'PRECISION RESEARCH IN INTEGRATED SENSING & MICROSYSTEMS',
+            x: 1500, y: 315, w: 270, h: 170,
             accent: '#10b981',
-            pins: 7
-        },
-        {
-            id: 'u5',
-            ref: 'U5',
-            label: 'PROJECTS',
-            sub: '9 SYSTEMS · ARRAY',
-            pkg: 'ARRAY-9',
-            readout: '09',
-            prefix: 'BANK',
-            eyebrow: 'AI, EMBEDDED, IOT & ROBOTICS PROJECTS',
-            x: 1380, y: 740, w: 280, h: 185,
-            accent: '#e5a93c',
             pins: 8
         },
         {
@@ -257,22 +244,22 @@
             readout: 'STACK',
             prefix: 'IO',
             eyebrow: 'LANGUAGES · EDA · HARDWARE PLATFORMS',
-            x: 920, y: 970, w: 250, h: 150,
+            x: 430, y: 785, w: 270, h: 170,
             accent: '#38bdf8',
             pins: 8
         },
         {
-            id: 'u7',
-            ref: 'U7',
-            label: 'EDUCATION',
-            sub: '2017 → PRESENT',
-            pkg: 'ROM-8',
-            readout: '2026',
-            prefix: 'PHD',
-            eyebrow: 'ACADEMIC TIMELINE · BITS GOA & NIT CALICUT',
-            x: 920, y: 180, w: 250, h: 145,
-            accent: '#c26d35',
-            pins: 7
+            id: 'u5',
+            ref: 'U5',
+            label: 'PROJECTS',
+            sub: '9 SYSTEMS · 7 REPOS',
+            pkg: 'REPO-HUB',
+            readout: '09',
+            prefix: 'BANK',
+            eyebrow: 'GITHUB REPOS · LIVE LINKS & ZIP DOWNLOADS',
+            x: 1500, y: 785, w: 270, h: 170,
+            accent: '#e5a93c',
+            pins: 8
         },
         {
             id: 'u8',
@@ -283,28 +270,29 @@
             readout: 'I/O',
             prefix: 'LINK',
             eyebrow: 'COLLABORATIONS · FELLOWSHIPS · PROJECTS',
-            x: 1810, y: 530, w: 220, h: 170,
-            accent: '#38bdf8',
-            pins: 6,
+            x: 965, y: 975, w: 270, h: 150,
+            accent: '#10b981',
+            pins: 7,
             header: true
         }
     ];
 
     const NODE_MAP = Object.fromEntries(NODES.map((n) => [n.id, n]));
 
-    // 45° mitered Manhattan copper bus routes connecting modules
+    // 45° mitered Manhattan copper bus routes (symmetrical star + outer ring)
     const TRACES = [
-        { from: 'u1', to: 'u7', color: '#c26d35', width: 2.6, bus: 'BOOT' },
+        { from: 'u1', to: 'u7', color: '#c26d35', width: 2.8, bus: 'BOOT' },
+        { from: 'u1', to: 'u8', color: '#10b981', width: 2.8, bus: 'LINK' },
         { from: 'u1', to: 'u3', color: '#38bdf8', width: 2.8, bus: 'CAN' },
         { from: 'u1', to: 'u2', color: '#10b981', width: 3.0, bus: 'LAB' },
-        { from: 'u1', to: 'u4', color: '#10b981', width: 2.6, bus: 'OTA' },
+        { from: 'u1', to: 'u6', color: '#38bdf8', width: 2.8, bus: 'GPIO' },
         { from: 'u1', to: 'u5', color: '#e5a93c', width: 3.2, bus: 'SPI' },
-        { from: 'u1', to: 'u6', color: '#38bdf8', width: 2.6, bus: 'GPIO' },
-        { from: 'u2', to: 'u8', color: '#10b981', width: 2.2, bus: 'ETH' },
-        { from: 'u5', to: 'u8', color: '#e5a93c', width: 2.6, bus: 'UART' },
-        { from: 'u3', to: 'u4', color: '#38bdf8', width: 2.0, bus: 'UDS' },
-        { from: 'u6', to: 'u5', color: '#c26d35', width: 2.2, bus: 'PWM' },
-        { from: 'u7', to: 'u2', color: '#c26d35', width: 2.0, bus: 'CLK' }
+        { from: 'u3', to: 'u7', color: '#c26d35', width: 2.0, bus: 'CLK' },
+        { from: 'u7', to: 'u2', color: '#c26d35', width: 2.0, bus: 'I2C' },
+        { from: 'u3', to: 'u6', color: '#38bdf8', width: 2.2, bus: 'UDS' },
+        { from: 'u2', to: 'u5', color: '#10b981', width: 2.2, bus: 'ETH' },
+        { from: 'u6', to: 'u8', color: '#38bdf8', width: 2.0, bus: 'PWM' },
+        { from: 'u5', to: 'u8', color: '#e5a93c', width: 2.2, bus: 'UART' }
     ];
 
     const MILESTONES = [
@@ -321,8 +309,8 @@
         { nodeId: 'u1', title: 'Core Processor — About Anuvind', body: 'PhD Research Scholar at BITS Pilani, K. K. Birla Goa Campus working on the fabrication of MEMS-based MFC, combining silicon microfabrication with embedded hardware engineering.' },
         { nodeId: 'u2', title: 'PRISM Research Group', body: 'Part of Precision Research in Integrated Sensing & Microsystems (bitsprism.in), led by Dr. Vinaya Kumar K B and Dr. V S N Sitaram Gupta Vangeti.' },
         { nodeId: 'u3', title: 'Automotive Bus — Experience', body: 'At Tata Elxsi, built a Flash Bootloader with real-time debugging and CAN/UDS diagnostics. Previously mentored 120+ students in embedded systems at Revertech.' },
-        { nodeId: 'u4', title: 'GitHub Hub — Live Links & Downloads', body: 'Central summary of all 7 open-source GitHub repositories with live web links (fresherpulse.ai), official release bundles (Citavex-v1.0.zip), and one-click ZIP downloads.' },
-        { nodeId: 'u5', title: 'Projects Array', body: 'Nine engineering & AI projects across offline research tooling (Citavex), career ATS AI (fresherpulse.ai), local Whisper notes (NoteLocal), embedded IoT, medical automation, assistive technology, and robotics — 7 live on GitHub and 2 private builds available on request.' },
+        { nodeId: 'u5', title: 'Projects & GitHub Hub', body: 'Nine engineering & AI projects — 7 open-source repos on GitHub with live links (fresherpulse.ai), official release bundles (Citavex-v1.0.zip), and direct ZIP downloads, plus 2 private builds available on request.' },
+        { nodeId: 'u6', title: 'Skills — Pinout & Stack', body: 'Verilog, Embedded C/C++, Python, MATLAB, Cadence Virtuoso, Xilinx Vivado, STM32CubeIDE, Vector CANoe, STM32, ESP32, RTOS, and CAN/UDS.' },
         { nodeId: 'u8', title: 'External I/O — Connect', body: 'Reach out for research collaborations, fellowships, or hardware engineering projects via email, LinkedIn, GitHub, or PRISM.' }
     ];
 
@@ -1144,43 +1132,16 @@
                         </ul>
                     </article>
                 `;
-            case 'u4': {
-                const liveRepos = PROJECTS.filter((p) => p.repoStatus === 'live');
-                const repoRows = liveRepos.map((p) => {
-                    const btns = [];
-                    if (p.liveUrl) btns.push(`<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="ins-pill-btn ins-pill-btn--live">${p.liveLabel || 'Live'}</a>`);
-                    btns.push(`<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="ins-pill-btn">Repo</a>`);
-                    if (p.downloadUrl) btns.push(`<a href="${p.downloadUrl}" target="_blank" rel="noopener noreferrer" class="ins-pill-btn ins-pill-btn--dl">${p.downloadLabel || 'ZIP'}</a>`);
-                    return `
-                        <article class="ins-card">
-                            <div class="ins-card-top">
-                                <span class="ins-card-sub">${p.lang || p.domain}</span>
-                                <span class="status-badge status-badge--live">${p.version || 'Live'}</span>
-                            </div>
-                            <h3>${p.title}</h3>
-                            <p style="font-size:0.84rem;">${p.summary}</p>
-                            <div class="ins-card-actions">${btns.join('')}</div>
-                        </article>
-                    `;
-                }).join('');
+            case 'u5': {
+                const liveCount = PROJECTS.filter((p) => p.repoStatus === 'live').length;
                 return `
-                    <p>Summary of all <strong>${liveRepos.length} public open-source repositories</strong> on <a href="https://github.com/HuvDy" target="_blank" rel="noopener noreferrer" class="ins-link">github.com/HuvDy</a> with direct live links and downloadable packages/source ZIPs.</p>
+                    <p>Summary of <strong>${PROJECTS.length} projects</strong> — <strong>${liveCount} open-source GitHub repositories</strong> with live links and direct ZIP downloads, plus <strong>2 private builds</strong> available upon request.</p>
                     <div class="hub-stats">
-                        <div class="hub-stat"><strong>${liveRepos.length}</strong><span>Public Repos</span></div>
+                        <div class="hub-stat"><strong>${liveCount}</strong><span>Public Repos</span></div>
                         <div class="hub-stat"><strong>1</strong><span>Live Web App</span></div>
                         <div class="hub-stat"><strong>1</strong><span>Release ZIP</span></div>
-                        <div class="hub-stat"><strong>${liveRepos.length}</strong><span>Downloads</span></div>
+                        <div class="hub-stat"><strong>${liveCount}</strong><span>Downloads</span></div>
                     </div>
-                    <div style="display:flex;flex-direction:column;gap:12px;">${repoRows}</div>
-                    <div class="ins-actions">
-                        <a href="https://github.com/HuvDy?tab=repositories" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn--gold hud-btn--sm">View All on GitHub</a>
-                        <button type="button" class="hud-btn hud-btn--ghost hud-btn--sm" data-nav="u5">Filterable Array (9)</button>
-                    </div>
-                `;
-            }
-            case 'u5':
-                return `
-                    <p>Seven open-source repositories are live on GitHub with installable packages, live web apps, firmware, CAD, tests, documentation, and CI workflows. <strong>Low-Cost Kirby-Bauer Machine</strong> and <strong>GHBOT</strong> are private &mdash; details available upon request.</p>
                     <div class="ins-filter-row" role="group" aria-label="Filter projects">
                         <button type="button" class="ins-filter-btn ${currentProjectFilter === 'all' ? 'is-active' : ''}" data-pfilter="all">All (9)</button>
                         <button type="button" class="ins-filter-btn ${currentProjectFilter === 'embedded' ? 'is-active' : ''}" data-pfilter="embedded">Embedded</button>
@@ -1190,7 +1151,11 @@
                     <div id="insProjectsList" style="display:flex;flex-direction:column;gap:12px;">
                         ${renderProjectCards(currentProjectFilter)}
                     </div>
+                    <div class="ins-actions">
+                        <a href="https://github.com/HuvDy?tab=repositories" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn--gold hud-btn--sm">View All on GitHub</a>
+                    </div>
                 `;
+            }
             case 'u6':
                 return `
                     <div class="ins-card">
@@ -1601,9 +1566,9 @@
     cam.zoom = cam.tz;
     updateZoomLabel();
 
-    // Respect direct deep-link (#node=u4) — skip landing fade entirely
+    // Respect direct deep-link (#node=u5) — skip landing fade entirely
     const hashMatch = window.location.hash.match(/node=(u[1-8])/);
-    if (hashMatch) {
+    if (hashMatch && NODE_MAP[hashMatch[1]]) {
         document.body.classList.add('instant-explore');
         openNode(hashMatch[1], false);
     }
