@@ -25,6 +25,11 @@
             repoStatus: 'live',
             repoUrl: 'https://github.com/HuvDy/Citavex',
             repoLabel: 'github.com/HuvDy/Citavex',
+            liveUrl: 'https://github.com/HuvDy/Citavex/releases/tag/v1.0.0',
+            liveLabel: 'Release v1.0.0',
+            downloadUrl: 'https://github.com/HuvDy/Citavex/releases/download/v1.0.0/Citavex-v1.0.zip',
+            downloadLabel: 'Citavex-v1.0.zip (1.53 MB)',
+            lang: 'Python',
             summary: 'Free, open-source, offline-first Mendeley alternative with a 3-pane PDF library, watched inbox, Literature Review Matrix, APA/IEEE/BibTeX/RIS citations, local Ollama AI Copilot (improves from user feedback), on-demand domain alerts, and 29 academic research skills.',
             highlights: [
                 'Zero background internet calls — stores PDFs locally or inside Google Drive / OneDrive / Dropbox sync folders with safe local SQLite.',
@@ -39,8 +44,13 @@
             domain: 'Web & Career AI',
             cat: 'ai-medical',
             repoStatus: 'live',
-            repoUrl: 'https://huvdy.github.io/resume_checker/',
-            repoLabel: 'huvdy.github.io/resume_checker',
+            repoUrl: 'https://github.com/HuvDy/resume_checker',
+            repoLabel: 'github.com/HuvDy/resume_checker',
+            liveUrl: 'https://huvdy.github.io/resume_checker/',
+            liveLabel: 'Live App',
+            downloadUrl: 'https://github.com/HuvDy/resume_checker/archive/refs/heads/main.zip',
+            downloadLabel: 'Download .zip',
+            lang: 'JavaScript',
             summary: 'Privacy-first, 100% client-side ATS Resume Score Checker & optimizer. Parses PDF, DOCX, TXT, or pasted resumes in-browser with deterministic 5-pillar scoring, real-time keyword score simulator, interactive fix checklist, dynamic bullet audit, and System/Light/Dark themes.',
             highlights: [
                 'Zero accounts, zero server uploads, unlimited scans, and optional user-supplied Gemini API key for AI bullet rewrites.',
@@ -57,6 +67,9 @@
             repoStatus: 'live',
             repoUrl: 'https://github.com/HuvDy/NoteLocal',
             repoLabel: 'github.com/HuvDy/NoteLocal',
+            downloadUrl: 'https://github.com/HuvDy/NoteLocal/archive/refs/heads/main.zip',
+            downloadLabel: 'Download .zip',
+            lang: 'Python',
             summary: 'Free, private, pip-installable alternative to NoteGPT built with faster-whisper (int8 CPU) and FastAPI. Converts local media or YouTube URLs into synced transcripts, subtitles, summaries, flashcards, and study notes.',
             highlights: [
                 'Batch queue, 99+ language auto-detect, optional local Ollama or OpenAI-compatible API, and .txt/.srt/.vtt/.md/.json exports.',
@@ -72,6 +85,9 @@
             repoStatus: 'live',
             repoUrl: 'https://github.com/HuvDy/FOTA_ESP',
             repoLabel: 'github.com/HuvDy/FOTA_ESP',
+            downloadUrl: 'https://github.com/HuvDy/FOTA_ESP/archive/refs/heads/main.zip',
+            downloadLabel: 'Download .zip',
+            lang: 'ESP32 / C++',
             summary: 'Wireless ESP32 firmware update system with authenticated .bin uploads, responsive drag-and-drop web UI, mDNS hostname (esp32-fota.local), and live device status dashboard.',
             highlights: [
                 'Uses ESP32 WiFi, WebServer, Update, and ESPmDNS libraries with automatic .bin file validation and auto-restart.',
@@ -88,6 +104,9 @@
             repoStatus: 'live',
             repoUrl: 'https://github.com/HuvDy/Handheld-Force-Measuring-Device',
             repoLabel: 'github.com/HuvDy/Handheld-Force-Measuring-Device',
+            downloadUrl: 'https://github.com/HuvDy/Handheld-Force-Measuring-Device/archive/refs/heads/main.zip',
+            downloadLabel: 'Download .zip',
+            lang: 'C++ / STM32',
             summary: 'Low-cost STM32 Blue Pill + FSR physiotherapy dynamometer with 100 Hz sampling, 4 training modes (LIVE, PEAK, HOLD, REPS), OLED readout, buzzer cues, flash calibration, and USB telemetry.',
             highlights: [
                 'PlatformIO STM32F103C8T6 firmware with hardware-independent ForceCore library and Unity unit tests.',
@@ -104,6 +123,9 @@
             repoStatus: 'live',
             repoUrl: 'https://github.com/HuvDy/HOLD-ON-Assistive-Pen',
             repoLabel: 'github.com/HuvDy/HOLD-ON-Assistive-Pen',
+            downloadUrl: 'https://github.com/HuvDy/HOLD-ON-Assistive-Pen/archive/refs/heads/main.zip',
+            downloadLabel: 'Download .zip',
+            lang: 'OpenSCAD',
             summary: 'Open-source, 3D-printable parametric ergonomic pen for cerebral palsy with tri-lobed 24/30/36 mm grips, handed finger dimples, tremor-damping weight cavities, and palm knob strap tunnel.',
             highlights: [
                 'OpenSCAD parametric model with batch STL export for all 24 printable variants and automated CI rendering.',
@@ -120,6 +142,9 @@
             repoStatus: 'live',
             repoUrl: 'https://github.com/HuvDy/Advanced-Motor-Control-Solution',
             repoLabel: 'github.com/HuvDy/Advanced-Motor-Control-Solution',
+            downloadUrl: 'https://github.com/HuvDy/Advanced-Motor-Control-Solution/archive/refs/heads/main.zip',
+            downloadLabel: 'Download .zip',
+            lang: 'MATLAB',
             summary: 'Closed-loop DC motor speed control with 20 kHz Arduino PWM, 100 Hz quadrature-encoder PID loop, Åström–Hägglund relay auto-tuning, and MATLAB system identification dashboard.',
             highlights: [
                 'Firmware features feed-forward PID, anti-windup, setpoint ramping, E-stop/stall/watchdog protection, and C++ unit tests.',
@@ -200,16 +225,15 @@
         {
             id: 'u4',
             ref: 'U4',
-            label: 'ESP32 FOTA',
-            sub: 'LIVE GITHUB REPO',
-            pkg: 'RF-MOD',
-            readout: 'OTA',
-            prefix: 'ESP32',
-            eyebrow: 'WIRELESS FIRMWARE UPDATES · HUVDY/FOTA_ESP',
+            label: 'GITHUB HUB',
+            sub: '7 REPOS · DOWNLOADS',
+            pkg: 'REPO-HUB',
+            readout: 'HUB',
+            prefix: 'GIT',
+            eyebrow: 'ALL PUBLIC PROJECTS · LIVE LINKS & ZIP DOWNLOADS',
             x: 430, y: 760, w: 260, h: 165,
             accent: '#10b981',
-            pins: 7,
-            antenna: true
+            pins: 7
         },
         {
             id: 'u5',
@@ -297,7 +321,7 @@
         { nodeId: 'u1', title: 'Core Processor — About Anuvind', body: 'PhD Research Scholar at BITS Pilani, K. K. Birla Goa Campus working on the fabrication of MEMS-based MFC, combining silicon microfabrication with embedded hardware engineering.' },
         { nodeId: 'u2', title: 'PRISM Research Group', body: 'Part of Precision Research in Integrated Sensing & Microsystems (bitsprism.in), led by Dr. Vinaya Kumar K B and Dr. V S N Sitaram Gupta Vangeti.' },
         { nodeId: 'u3', title: 'Automotive Bus — Experience', body: 'At Tata Elxsi, built a Flash Bootloader with real-time debugging and CAN/UDS diagnostics. Previously mentored 120+ students in embedded systems at Revertech.' },
-        { nodeId: 'u4', title: 'ESP32 FOTA — Live on GitHub', body: 'Wireless firmware over-the-air update system featuring authenticated .bin uploads, mDNS discovery, drag-and-drop UI, and live device telemetry on HuvDy/FOTA_ESP.' },
+        { nodeId: 'u4', title: 'GitHub Hub — Live Links & Downloads', body: 'Central summary of all 7 open-source GitHub repositories with live web links (fresherpulse.ai), official release bundles (Citavex-v1.0.zip), and one-click ZIP downloads.' },
         { nodeId: 'u5', title: 'Projects Array', body: 'Nine engineering & AI projects across offline research tooling (Citavex), career ATS AI (fresherpulse.ai), local Whisper notes (NoteLocal), embedded IoT, medical automation, assistive technology, and robotics — 7 live on GitHub and 2 private builds available on request.' },
         { nodeId: 'u8', title: 'External I/O — Connect', body: 'Reach out for research collaborations, fellowships, or hardware engineering projects via email, LinkedIn, GitHub, or PRISM.' }
     ];
@@ -1036,8 +1060,12 @@
                 : p.repoStatus === 'scaffold' ? `${p.version || 'v2'} Ready`
                 : 'On Request';
 
-            const linkHtml = p.repoUrl
-                ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="ins-link">${p.repoLabel}</a>`
+            const actionParts = [];
+            if (p.liveUrl) actionParts.push(`<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="ins-pill-btn ins-pill-btn--live">${p.liveLabel || 'Live'}</a>`);
+            if (p.repoUrl) actionParts.push(`<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="ins-pill-btn">GitHub</a>`);
+            if (p.downloadUrl) actionParts.push(`<a href="${p.downloadUrl}" target="_blank" rel="noopener noreferrer" class="ins-pill-btn ins-pill-btn--dl">${p.downloadLabel || 'Download .zip'}</a>`);
+            const linkHtml = actionParts.length
+                ? `<div class="ins-card-actions">${actionParts.join('')}</div>`
                 : `<span style="font-size:0.78rem;color:var(--text-muted);">${p.repoLabel}</span>`;
 
             return `
@@ -1116,35 +1144,40 @@
                         </ul>
                     </article>
                 `;
-            case 'u4':
+            case 'u4': {
+                const liveRepos = PROJECTS.filter((p) => p.repoStatus === 'live');
+                const repoRows = liveRepos.map((p) => {
+                    const btns = [];
+                    if (p.liveUrl) btns.push(`<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="ins-pill-btn ins-pill-btn--live">${p.liveLabel || 'Live'}</a>`);
+                    btns.push(`<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="ins-pill-btn">Repo</a>`);
+                    if (p.downloadUrl) btns.push(`<a href="${p.downloadUrl}" target="_blank" rel="noopener noreferrer" class="ins-pill-btn ins-pill-btn--dl">${p.downloadLabel || 'ZIP'}</a>`);
+                    return `
+                        <article class="ins-card">
+                            <div class="ins-card-top">
+                                <span class="ins-card-sub">${p.lang || p.domain}</span>
+                                <span class="status-badge status-badge--live">${p.version || 'Live'}</span>
+                            </div>
+                            <h3>${p.title}</h3>
+                            <p style="font-size:0.84rem;">${p.summary}</p>
+                            <div class="ins-card-actions">${btns.join('')}</div>
+                        </article>
+                    `;
+                }).join('');
                 return `
-                    <div class="ins-card">
-                        <div class="ins-card-top">
-                            <span class="ins-card-sub">Featured Open-Source Repository</span>
-                            <span class="status-badge status-badge--live">Live on GitHub</span>
-                        </div>
-                        <h3>ESP32 FOTA (Firmware Over-The-Air)</h3>
-                        <p>Complete wireless firmware update implementation for ESP32 boards with a responsive web interface, authentication, drag-and-drop <code>.bin</code> upload progress tracking, and mDNS discovery at <code>esp32-fota.local</code>.</p>
+                    <p>Summary of all <strong>${liveRepos.length} public open-source repositories</strong> on <a href="https://github.com/HuvDy" target="_blank" rel="noopener noreferrer" class="ins-link">github.com/HuvDy</a> with direct live links and downloadable packages/source ZIPs.</p>
+                    <div class="hub-stats">
+                        <div class="hub-stat"><strong>${liveRepos.length}</strong><span>Public Repos</span></div>
+                        <div class="hub-stat"><strong>1</strong><span>Live Web App</span></div>
+                        <div class="hub-stat"><strong>1</strong><span>Release ZIP</span></div>
+                        <div class="hub-stat"><strong>${liveRepos.length}</strong><span>Downloads</span></div>
                     </div>
-                    <ul class="ins-list">
-                        <li>Built using ESP32 <code>WiFi</code>, <code>WebServer</code>, <code>Update</code>, and <code>ESPmDNS</code> libraries with file validation and auto-restart.</li>
-                        <li>Includes a live device status dashboard reporting IP/hostname, free heap memory, flash storage info, uptime, and WiFi RSSI.</li>
-                        <li>Interactive simulated upload test below to preview the OTA update workflow:</li>
-                    </ul>
-                    <div class="ins-card">
-                        <div class="ins-card-top">
-                            <span class="ins-card-sub" id="otaSimLabel">OTA READY · firmware.bin</span>
-                            <button type="button" class="hud-btn hud-btn--gold hud-btn--sm" id="otaSimBtn">Simulate OTA</button>
-                        </div>
-                        <div style="height:6px;border-radius:4px;background:rgba(255,255,255,0.08);overflow:hidden;">
-                            <div id="otaSimBar" style="height:100%;width:0%;background:#10b981;transition:width 120ms linear;"></div>
-                        </div>
-                    </div>
+                    <div style="display:flex;flex-direction:column;gap:12px;">${repoRows}</div>
                     <div class="ins-actions">
-                        <a href="https://github.com/HuvDy/FOTA_ESP" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn--gold hud-btn--sm">Open HuvDy/FOTA_ESP</a>
-                        <button type="button" class="hud-btn hud-btn--ghost hud-btn--sm" data-nav="u5">All 9 projects</button>
+                        <a href="https://github.com/HuvDy?tab=repositories" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn--gold hud-btn--sm">View All on GitHub</a>
+                        <button type="button" class="hud-btn hud-btn--ghost hud-btn--sm" data-nav="u5">Filterable Array (9)</button>
                     </div>
                 `;
+            }
             case 'u5':
                 return `
                     <p>Seven open-source repositories are live on GitHub with installable packages, live web apps, firmware, CAD, tests, documentation, and CI workflows. <strong>Low-Cost Kirby-Bauer Machine</strong> and <strong>GHBOT</strong> are private &mdash; details available upon request.</p>
